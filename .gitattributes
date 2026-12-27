@@ -1,0 +1,2 @@
+# Runs inside Linux containers, so it needs Linux line endings even when cloned on Windows.
+gradlew text eol=lf

@@ -1,0 +1,205 @@
+/* The rider's app: dark, map first, with large controls for use on the road. */
+
+.rider {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 400px minmax(0, 1fr);
+  grid-template-areas:
+    'bar bar'
+    'panel map';
+  height: 100dvh;
+}
+
+.rider__bar {
+  display: flex;
+  grid-area: bar;
+  align-items: center;
+  height: 60px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rider__bar .logo__portal {
+  color: var(--accent);
+}
+
+.rider__map {
+  grid-area: map;
+  min-height: 0;
+}
+
+.rider__map .map {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.rider__panel {
+  display: grid;
+  grid-area: panel;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+/* Turns the light map tiles into a night map. */
+.theme-rider .map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.95) contrast(0.88);
+}
+
+.theme-rider .leaflet-control-attribution {
+  background: rgb(18 21 19 / 0.8);
+  color: var(--muted);
+}
+
+.theme-rider .leaflet-control-attribution a {
+  color: var(--ink);
+}
+
+.theme-rider .leaflet-container {
+  background: #1d221f;
+}
+
+.theme-rider .pin {
+  border-color: #121513;
+}
+
+.theme-rider .pin--rider {
+  background: var(--accent);
+  color: #16130a;
+}
+
+.theme-rider .pin--restaurant {
+  background: #f4f5f2;
+  color: #16130a;
+}
+
+.duty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: left;
+}
+
+.duty strong {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.duty small {
+  color: var(--muted);
+}
+
+.duty__switch {
+  flex: none;
+  width: 62px;
+  height: 36px;
+  padding: 4px;
+  border-radius: 99px;
+  background: #454d47;
+  transition: background 0.2s;
+}
+
+.duty__switch::after {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+  content: '';
+}
+
+.duty[aria-checked='true'] .duty__switch {
+  background: var(--accent);
+}
+
+.duty[aria-checked='true'] .duty__switch::after {
+  background: #16130a;
+  transform: translateX(26px);
+}
+
+.offer,
+.delivery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.offer {
+  outline: 2px solid var(--accent);
+}
+
+.rider .button {
+  min-height: 58px;
+  font-size: 1.15rem;
+}
+
+.offer header,
+.delivery header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.delivery header strong,
+.offer__time {
+  flex: none;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.offer__bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.offer__bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.5s linear;
+}
+
+/* On phones, the panel becomes a sheet under the map. */
+@media (max-width: 860px) {
+  .rider {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    grid-template-areas:
+      'bar'
+      'map'
+      'panel';
+  }
+
+  .rider__bar {
+    padding: 0 16px;
+  }
+
+  .rider__map .leaflet-bottom {
+    bottom: 20px; /* above the sheet's rounded top, which overlaps the map */
+  }
+
+  .rider__panel {
+    z-index: 1;
+    max-height: 62dvh;
+    margin-top: -20px;
+    padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    background: var(--page);
+  }
+}

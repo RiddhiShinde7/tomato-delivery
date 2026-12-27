@@ -1,0 +1,205 @@
+/* The start page, in the ordering site's colours. */
+
+.welcome {
+  min-height: 100dvh;
+  padding-bottom: 48px;
+}
+
+.welcome__intro {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 130px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.welcome__intro > div,
+.welcome__panels {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.welcome__intro > div {
+  padding-top: 28px;
+}
+
+/* The red tomato needs a light background here. */
+.welcome__intro .logo img {
+  padding: 3px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.welcome__intro h1 {
+  max-width: 13ch;
+  margin: 48px 0 16px;
+  font-size: clamp(2.5rem, 1.5rem + 4.6vw, 4.6rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.welcome__intro p {
+  max-width: 40ch;
+  font-size: 1.12rem;
+}
+
+.welcome__food {
+  position: absolute;
+  top: -40px;
+  right: max(-60px, calc(50% - 620px));
+  width: min(460px, 44vw);
+  filter: drop-shadow(0 18px 22px rgb(70 10 0 / 0.4));
+}
+
+.welcome__panels {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: -84px;
+}
+
+.welcome .card {
+  padding: 26px;
+  box-shadow: 0 10px 30px rgb(60 20 10 / 0.1);
+}
+
+.welcome form,
+.welcome__swap {
+  margin-top: 16px;
+}
+
+.welcome .map {
+  height: 220px;
+}
+
+/* Each card wears the colours of the portal it opens. */
+.portals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.portal-card {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--showcase);
+  color: var(--on-showcase);
+}
+
+.portal-card h3 {
+  margin: 6px 0 0;
+  font: 700 1.2rem/1.2 var(--display);
+}
+
+.portal-card p {
+  font-size: 0.95rem;
+}
+
+.portal-card div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.portal-card button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--showcase-button);
+  color: var(--on-showcase-button);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.portal-card button:hover {
+  filter: brightness(0.93);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  border: 0;
+}
+
+.choices legend {
+  margin-bottom: 6px;
+}
+
+.choices__option {
+  position: relative;
+  flex: 1;
+}
+
+.choices__option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.choices__option span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #aab4ac;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+}
+
+.choices__option input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent-dark);
+}
+
+.choices__option input:focus-visible + span {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .welcome__panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome__intro > div,
+  .welcome__panels {
+    padding-inline: 16px;
+  }
+
+  .welcome__intro > div {
+    padding-top: 20px;
+  }
+
+  .welcome__intro h1 {
+    margin-top: 96px;
+  }
+
+  .welcome__food {
+    top: -64px;
+    right: -70px;
+    width: 210px;
+  }
+
+  .welcome .card {
+    padding: 20px;
+  }
+
+  .portals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

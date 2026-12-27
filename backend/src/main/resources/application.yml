@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: tomato
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      # Every query sees the latest committed data, which the row locking in dispatch relies on.
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it matches
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  task:
+    scheduling:
+      pool:
+        size: 6   # the dispatch workers plus room for other scheduled jobs
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+server:
+  forward-headers-strategy: native   # see the real client IP behind a hosting provider's proxy
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expires-in: 24h
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  eval:
+    enabled: ${EVAL_ENABLED:false}
+  demo:
+    enabled: ${DEMO_ENABLED:false}
+  payment:
+    webhook-secret: ${WEBHOOK_SECRET}
+  location:
+    offline-after: 60s
+  dispatch:
+    radius-km: 5
+    batch-dropoff-km: 1.5
+    offer-timeout: 30s
+    retry-delay: 2s
+    workers: 4
+    surge-refresh: 5s
+  support:
+    api-key: ${AI_API_KEY:}
+    base-url: ${AI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}
+    model: ${AI_MODEL:gemini-3.5-flash-lite}
+  rate-limit:
+    per-user: 1200
+    support: 20
+    auth: 120

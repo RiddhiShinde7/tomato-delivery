@@ -1,0 +1,16 @@
+# For running from an IDE against the MySQL and Redis containers from docker-compose.yml.
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/tomato
+    username: tomato
+    password: tomato
+
+app:
+  jwt:
+    secret: local-development-secret-not-for-production
+  eval:
+    enabled: true
+  demo:
+    enabled: true
+  payment:
+    webhook-secret: whsec_aiopen_r2_test

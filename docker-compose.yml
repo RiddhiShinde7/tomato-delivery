@@ -1,0 +1,68 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      REDIS_HOST: redis
+      DB_URL: jdbc:mysql://mysql:3306/tomato
+      DB_USER: tomato
+      DB_PASSWORD: ${DB_PASSWORD:-tomato}
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret-not-for-production}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-whsec_aiopen_r2_test}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai}
+      AI_MODEL: ${AI_MODEL:-gemini-3.5-flash-lite}
+      DEMO_ENABLED: ${DEMO_ENABLED:-true}
+      EVAL_ENABLED: ${EVAL_ENABLED:-true}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      MYSQL_DATABASE: tomato
+      MYSQL_USER: tomato
+      MYSQL_PASSWORD: ${DB_PASSWORD:-tomato}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # 127.0.0.1 forces TCP, so this only passes once MySQL's first-run setup is over.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -utomato -p$$MYSQL_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Rider locations.
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Load test: docker compose run --rm simulator
+  simulator:
+    image: node:22-alpine
+    profiles: ["simulator"]
+    volumes:
+      - ./simulator:/simulator:ro
+    environment:
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-whsec_aiopen_r2_test}
+    command: ["node", "/simulator/simulate.mjs", "http://app:8080"]
+    depends_on:
+      - app
+
+volumes:
+  mysql-data:

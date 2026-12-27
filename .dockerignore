@@ -1,0 +1,7 @@
+.git
+.env
+**/build
+**/.gradle
+**/node_modules
+**/dist
+local-docs

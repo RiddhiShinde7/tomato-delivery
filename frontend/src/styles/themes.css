@@ -1,0 +1,108 @@
+/*
+ * Each portal has its own theme, so one glance tells you where you are:
+ * ordering site (tomato), kitchen (green), rider app (dark and yellow), operations (navy and blue).
+ */
+
+:root {
+  --tomato: #cf3222;
+  --tomato-dark: #ab2518;
+  --tomato-tint: #fdeeeb;
+  --leaf: #2c7349;
+  --leaf-tint: #e6f2ea;
+  --amber: #8a5300;
+  --amber-tint: #fdf1da;
+  --error: #b02a1a;
+
+  --body: 'Figtree Variable', system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', monospace;
+  --gap: 16px;
+}
+
+.portal,
+.welcome {
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.theme-customer {
+  --accent: #d13a26;
+  --accent-dark: #ab2518;
+  --accent-tint: #ffefe9;
+  --on-accent: #fff;
+  --focus: #18211b;
+  --ink: #221714;
+  --muted: #6d5d58;
+  --line: #eee2dd;
+  --page: #fff;
+  --card: #fff;
+  --radius: 20px;
+  --radius-small: 14px;
+  --display: 'Bricolage Grotesque Variable', sans-serif;
+  --showcase: #ffe1d6;
+  --on-showcase: #221714;
+  --showcase-button: #d13a26;
+  --on-showcase-button: #fff;
+}
+
+.theme-kitchen {
+  --accent: #1d6b43;
+  --accent-dark: #14502f;
+  --accent-tint: #e0efe5;
+  --on-accent: #fff;
+  --focus: #14502f;
+  --ink: #16211a;
+  --muted: #536158;
+  --line: #cfd8d0;
+  --page: #dfe7e0;
+  --card: #fff;
+  --radius: 8px;
+  --radius-small: 6px;
+  --display: 'Figtree Variable', sans-serif;
+  --showcase: #17402b;
+  --on-showcase: #fff;
+  --showcase-button: #fffdf0;
+  --on-showcase-button: #17402b;
+}
+
+.theme-rider {
+  --accent: #ffd21f;
+  --accent-dark: #ffe066;
+  --accent-tint: #3a3310;
+  --on-accent: #16130a;
+  --focus: #ffd21f;
+  --ink: #f4f5f2;
+  --muted: #a5aca6;
+  --line: #333a35;
+  --page: #121513;
+  --card: #1d221f;
+  --error: #ff9a8a;
+  --radius: 18px;
+  --radius-small: 12px;
+  --display: 'Figtree Variable', sans-serif;
+  --showcase: #121513;
+  --on-showcase: #f4f5f2;
+  --showcase-button: #ffd21f;
+  --on-showcase-button: #16130a;
+  color-scheme: dark;
+}
+
+.theme-admin {
+  --accent: #2456c9;
+  --accent-dark: #1b43a0;
+  --accent-tint: #e4ebfb;
+  --on-accent: #fff;
+  --focus: #2456c9;
+  --ink: #141c2e;
+  --muted: #566179;
+  --line: #d8deea;
+  --page: #eff2f8;
+  --card: #fff;
+  --radius: 6px;
+  --radius-small: 5px;
+  --display: 'Figtree Variable', sans-serif;
+  --showcase: #14203a;
+  --on-showcase: #fff;
+  --showcase-button: #2f63dc;
+  --on-showcase-button: #fff;
+}
